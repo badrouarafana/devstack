@@ -6,7 +6,8 @@ git clone https://opendev.org/openstack/devstack
 cd devstack
 cat > local.conf <<'EOF'
 #
-# Sample DevStack local.conf for Neutron ML2 OVS.
+# DevStack local.conf for Neutron ML2 OVS + Octavia + Barbican
+# All projects pinned to stable/2026.2
 #
 
 [[local|localrc]]
@@ -18,6 +19,14 @@ SERVICE_TOKEN=password
 ADMIN_PASSWORD=password
 
 GIT_BASE=https://opendev.org
+
+# Keep every repo on the same branch (requirements supplies upper-constraints.txt)
+TARGET_BRANCH=stable/2026.2
+REQUIREMENTS_BRANCH=stable/2026.2
+
+# Force a refresh of stale checkouts in /opt/stack.
+# Remove this line after the first successful stack.sh run.
+RECLONE=yes
 
 # Optional settings:
 # OCTAVIA_AMP_BASE_OS=centos
@@ -37,11 +46,11 @@ HOST_IP=192.168.56.103
 #
 # Plugins
 #
-enable_plugin neutron $GIT_BASE/openstack/neutron
-enable_plugin octavia $GIT_BASE/openstack/octavia master
-enable_plugin octavia-dashboard $GIT_BASE/openstack/octavia-dashboard
+enable_plugin neutron $GIT_BASE/openstack/neutron stable/2026.2
+enable_plugin octavia $GIT_BASE/openstack/octavia stable/2026.2
+enable_plugin octavia-dashboard $GIT_BASE/openstack/octavia-dashboard stable/2026.2
 enable_plugin octavia-tempest-plugin $GIT_BASE/openstack/octavia-tempest-plugin
-enable_plugin barbican $GIT_BASE/openstack/barbican
+enable_plugin barbican $GIT_BASE/openstack/barbican stable/2026.2
 
 #
 # Services
@@ -91,7 +100,7 @@ enable_service q-meta
 debug = True
 verbose = True
 
-[[post-config|/$Q_PLUGIN_CONF_FILE]]
+[[post-config|$Q_PLUGIN_CONF_FILE]]
 [ml2]
 type_drivers=flat,gre,vlan,vxlan
 project_network_types=vxlan
