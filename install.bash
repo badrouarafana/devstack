@@ -41,7 +41,7 @@ LOGFILE=$DEST/logs/stack.sh.log
 VERBOSE=True
 LOG_COLOR=True
 
-HOST_IP=192.168.56.103
+HOST_IP=192.168.56.205
 
 #
 # Plugins
