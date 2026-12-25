@@ -114,6 +114,5 @@ tunnel_types = vxlan,gre
 
 #[ml2_type_vlan]
 #network_vlan_ranges = project:1:1000
-```
 #network_vlan_ranges = project:1:1000
 EOF
