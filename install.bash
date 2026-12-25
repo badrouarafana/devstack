@@ -5,7 +5,6 @@ sudo -u stack -i
 git clone https://opendev.org/openstack/devstack
 cd devstack
 cat > local.conf <<'EOF'
-```ini
 #
 # DevStack local.conf
 # OpenStack 2026.2 (stable branch)
