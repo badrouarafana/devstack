@@ -10,6 +10,7 @@ cat > local.conf <<'EOF'
 # OpenStack 2026.2 (stable branch)
 # Ubuntu 24.04 (Noble)
 # Neutron ML2 + Open vSwitch
+# Floating IP Port Forwarding enabled
 #
 
 [[local|localrc]]
@@ -28,7 +29,7 @@ ADMIN_PASSWORD=password
 # Host configuration
 # --------------------------------------------------
 
-HOST_IP=192.168.56.205
+HOST_IP=192.168.1.47
 
 # --------------------------------------------------
 # OpenStack stable branch
@@ -83,6 +84,16 @@ enable_service q-meta
 [DEFAULT]
 debug = True
 verbose = True
+service_plugins = router,port_forwarding
+
+# --------------------------------------------------
+# Neutron L3 Agent configuration
+# --------------------------------------------------
+
+[[post-config|$Q_L3_CONF_FILE]]
+
+[agent]
+extensions = port_forwarding
 
 # --------------------------------------------------
 # Neutron ML2 configuration
@@ -114,5 +125,3 @@ tunnel_types = vxlan,gre
 
 #[ml2_type_vlan]
 #network_vlan_ranges = project:1:1000
-#network_vlan_ranges = project:1:1000
-EOF
